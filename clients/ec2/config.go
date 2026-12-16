@@ -9,6 +9,8 @@ type AWSEC2Configs struct {
 	AWSAccessKeyID     string         `json:"awsAccessKeyID" yaml:"awsAccessKeyID"`
 	AWSSecretAccessKey string         `json:"awsSecretAccessKey" yaml:"awsSecretAccessKey"`
 	Region             string         `json:"region" yaml:"region"`
+	// Tags are applied to every instance, and to its volumes and network interfaces, launched with this config.
+	Tags map[string]string `json:"tags,omitempty" yaml:"tags,omitempty"`
 }
 
 // AWSEC2Config is the instance-specific configuration needed to launch ec2 instances in AWS
